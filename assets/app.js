@@ -896,6 +896,12 @@ function formatRmApprox(vnd) {
 }
 
 function formatMenuPrice(item) {
+  if (item.free) {
+    return {
+      vnd: escapeHtml(ui().menuFreePrice),
+      rm: '',
+    };
+  }
   const unit = item.unit ? ` ${escapeHtml(t(item.unit))}` : '';
   if (Array.isArray(item.vndRange) && item.vndRange.length === 2) {
     const [min, max] = item.vndRange;
