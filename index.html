@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>富国岛 4天3夜 家庭全攻略 · Phu Quoc 2026</title>
+  <meta name="description" content="2026年12月18日–21日 11人家族富国岛度假全攻略：La Festa、跨海缆车、Boss Hotel、VinWonders珍珠游乐园、台风世界、餐厅地图与实时汇率清单。" />
+  <meta property="og:title" content="富国岛 4天3夜 家庭全攻略 · Dec 18–21, 2026 (11 Pax)" />
+  <meta property="og:description" content="含4天逐小时行程、分组攻略、Google Maps一键导航、KK2TRIP包车现金追踪、VND⇄MYR速算与行前清单。" />
+  <meta property="og:image" content="./images/la-festa-exterior.jpg" />
+  <meta name="theme-color" content="#0B5D69" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B5D69'/%3E%3Ccircle cx='32' cy='26' r='11' fill='%23F3B249'/%3E%3Cpath d='M10 46c8-5 15-5 22 0s14 5 22 0v8H10z' fill='%23FBF7F0'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="header-top container">
+      <div class="brand">
+        <span class="brand-crest" aria-hidden="true">🌴</span>
+        <div class="brand-text">
+          <div class="brand-title" id="brand-title">富国岛家庭游</div>
+          <div class="brand-sub" id="brand-sub">2026年12月18–21日 · 11人家族之旅</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button type="button" class="ctrl-btn font-toggle" id="font-toggle" aria-pressed="false">
+          <span id="font-toggle-label">A+ 大字</span>
+        </button>
+
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn is-active" id="lang-zh" data-lang="zh">中文</button>
+          <button type="button" class="lang-btn" id="lang-en" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="top-tabs-wrap" aria-label="Primary sections">
+      <div class="top-tabs container" id="top-tabs" role="tablist"></div>
+    </nav>
+  </header>
+
+  <main id="app-main" class="app-main container" tabindex="-1"></main>
+
+  <footer class="site-footer container">
+    <p id="footer-note"></p>
+  </footer>
+
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Mobile quick navigation"></nav>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-topbar">
+        <span class="lightbox-counter" id="lightbox-counter">1 / 5</span>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">✕</button>
+      </div>
+      <div class="lightbox-stage" id="lightbox-stage">
+        <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous">‹</button>
+        <img id="lightbox-img" src="" alt="" />
+        <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Next">›</button>
+      </div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>
