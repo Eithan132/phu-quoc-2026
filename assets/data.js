@@ -139,18 +139,18 @@ export const OVERVIEW_CARDS = [
     id: 'lafesta',
     icon: '🏨',
     tag: { zh: '第1晚酒店 (12/18)', en: 'Night 1 Hotel (Dec 18)' },
-    title: { zh: 'La Festa Phu Quoc · Party 286573', en: 'La Festa Phu Quoc · Party 286573' },
+    title: { zh: 'La Festa Phu Quoc（希尔顿格芮精选）', en: 'La Festa Phu Quoc, Curio Collection by Hilton' },
     lines: {
       zh: [
-        '3 间 King Balcone 阳台大床房（日落小镇海滨，希尔顿格芮精选）',
-        '🎁 含 3 个免费庆祝蛋糕：2 对结婚周年 + Keithan Tang（11月30日）补庆生日',
+        '第1晚下榻日落小镇海滨度假酒店，步行即可逛亲吻桥与夜市',
+        '次日含丰盛自助早餐与无边泳池设施',
       ],
       en: [
-        '3 King Balcone rooms (Sunset Town, Curio Collection by Hilton)',
-        '3 complimentary celebration cakes: 2 anniversaries + belated Nov 30 birthday for Keithan Tang',
+        'Night 1 stay in Sunset Town — walking distance to Kiss Bridge & night market',
+        'Includes buffet breakfast & infinity pool access the next morning',
       ],
     },
-    copyText: 'La Festa Phu Quoc | Booking: Party 286573 | 3 King Balcone rooms + 3 complimentary cakes (2 anniversaries + Keithan Tang belated Nov 30 birthday)',
+    copyText: 'La Festa Phu Quoc, Curio Collection by Hilton | Sunset Town, An Thoi, Phu Quoc | Night 1 (Dec 18)',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=La+Festa+Phu+Quoc+Curio+Collection+by+Hilton',
     mapsLabel: { zh: 'La Festa 地图', en: 'La Festa Maps' },
   },
@@ -339,7 +339,7 @@ export const GALLERIES = [
     photos: [
       {
         src: './images/la-festa-king-balcone.jpg',
-        caption: { zh: 'La Festa King Balcone 阳台大床房（阳台上即可看烟花）', en: 'La Festa King Balcone room & balcony view' },
+        caption: { zh: 'La Festa Phu Quoc 舒适度假客房', en: 'La Festa Phu Quoc comfortable resort guest room' },
       },
       {
         src: './images/boss-hotel-grand-world.jpg',
@@ -368,12 +368,12 @@ export const DAYS = [
     dayNum: 1,
     dateShort: { zh: '12月18日 周五', en: 'Fri, Dec 18' },
     title: {
-      zh: '第1天：抵达富国岛、日落小镇与庆生周年夜',
-      en: 'Day 1 — Arrival, Sunset Town & Celebration Night',
+      zh: '第1天：抵达富国岛与日落小镇夜游',
+      en: 'Day 1 — Arrival & Sunset Town Evening',
     },
     subtitle: {
-      zh: '入住 La Festa 3间 King Balcone 房 · 切3个庆祝蛋糕 · 亲吻桥日落 · 双场海上烟花',
-      en: 'La Festa check-in (3 King Balcone rooms) · 3 celebration cakes · Kiss Bridge sunset · Evening shows',
+      zh: '入住 La Festa 酒店休整 · 亲吻桥日落 · Phố Nướng 烧烤 · 海滨夜市与烟花秀',
+      en: 'Check in at La Festa · Kiss Bridge sunset · Phố Nướng grill · VUI-Fest & evening shows',
     },
     items: [
       {
@@ -401,11 +401,10 @@ export const DAYS = [
       },
       {
         time: '3:00–4:45 PM',
-        alert: { type: 'info', zh: '🎂 3个免费庆祝蛋糕', en: '🎂 3 Complimentary Cakes' },
-        title: { zh: '办理入住 & 家庭切蛋糕庆祝', en: 'Check-in, 3 Celebration Cakes & Rest' },
+        title: { zh: '酒店办理入住 & 梳洗休息', en: 'Hotel Check-In & Rest' },
         detail: {
-          zh: '入住 3 间 King Balcone 房（预订号 Party 286573），切 3 个免费庆祝蛋糕（2对周年纪念 + Keithan Tang 11月30日补庆生日），梳洗歇息。',
-          en: 'Check-in (3 King Balcone rooms, Party 286573), cut the 3 complimentary celebration cakes (2 anniversaries + Keithan\'s belated birthday), freshen up & rest.',
+          zh: '在 La Festa Phu Quoc 办理入住手续，放好行李、梳洗歇息，准备傍晚逛日落小镇。',
+          en: 'Check in at La Festa Phu Quoc, drop luggage, freshen up & rest before the sunset walk.',
         },
         place: 'La Festa Phu Quoc',
         mapsUrl: 'https://www.google.com/maps/search/?api=1&query=La+Festa+Phu+Quoc+Curio+Collection+by+Hilton',
@@ -468,11 +467,11 @@ export const DAYS = [
           leftMaps: [
             { place: 'Kiss of the Sea Theatre', url: 'https://www.google.com/maps/search/?api=1&query=Kiss+of+the+Sea+Show+Sunset+Town+Phu+Quoc' },
           ],
-          rightTitle: { zh: '🛋️ B组：酒店 King Balcone 阳台舒适赏烟花', en: 'Balcony Group: Elders & Kids Rest' },
-          rightRestriction: { zh: '全年龄 · 特别适合长辈与幼童舒适观赏', en: 'All ages · Ideal for elders & young kids' },
+          rightTitle: { zh: '🛋️ B组：回酒店房间提前休息', en: 'Rest Group: Elders & Kids Back to Hotel' },
+          rightRestriction: { zh: '全年龄 · 特别适合长辈与幼童早点休息', en: 'All ages · Ideal for elders & young kids to rest early' },
           rightBody: {
-            zh: '累了的长辈和小朋友可直接回 La Festa 房间，在 King Balcone 阳台吹海风轻松看烟花。',
-            en: 'Tired elders & kids can head back early and watch the fireworks comfortably from La Festa\'s King Balcone balconies.',
+            zh: '累了的长辈和小朋友可直接步行回 La Festa 酒店房间洗漱休息，养足精神准备明天的行程。',
+            en: 'Tired elders & kids can head straight back to La Festa rooms to freshen up and get an early night\'s rest.',
           },
           rightMaps: [
             { place: 'La Festa Phu Quoc', url: 'https://www.google.com/maps/search/?api=1&query=La+Festa+Phu+Quoc+Curio+Collection+by+Hilton' },
@@ -1189,7 +1188,7 @@ export const RESTAURANTS = [
 export const PRACTICAL_SPOTS = [
   {
     name: { zh: 'La Festa Phu Quoc（第1晚）', en: 'La Festa Phu Quoc (Night 1)' },
-    detail: { zh: 'Party 286573 · 3间 King Balcone · 3个蛋糕', en: 'Party 286573 · 3 King Balcone rooms · 3 cakes' },
+    detail: { zh: '日落小镇海滨度假酒店 · 近亲吻桥与缆车站', en: 'Sunset Town beachfront resort · near Kiss Bridge & cable car' },
     image: './images/la-festa-king-balcone.jpg',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=La+Festa+Phu+Quoc+Curio+Collection+by+Hilton',
   },
@@ -1231,8 +1230,8 @@ export const CHECKLIST_GROUPS = [
       },
       {
         id: 'qr-screenshots',
-        zh: '手机提前保存所有电子登机牌、酒店订单 (Party 286573 / Boss Hotel)、缆车与 VinWonders 组合 QR 码截图',
-        en: 'Offline screenshots of all flight passes, hotel bookings (Party 286573 / Boss Hotel) & pre-booked QR codes',
+        zh: '手机提前保存所有电子登机牌、酒店订单 (La Festa / Boss Hotel)、缆车与 VinWonders 组合 QR 码截图',
+        en: 'Offline screenshots of all flight passes, hotel bookings (La Festa / Boss Hotel) & pre-booked QR codes',
       },
       {
         id: 'esim-grab',
