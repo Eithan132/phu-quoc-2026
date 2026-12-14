@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pq26-offline-v1';
+const CACHE_NAME = 'pq26-offline-v2';
 
 const PRECACHE_URLS = [
   './',

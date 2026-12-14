@@ -1,6 +1,6 @@
 export const TRIP_CONFIG = {
   departureIso: '2026-12-18T12:50:00+08:00',
-  defaultRateVndPerMyr: 6000,
+  defaultRateVndPerMyr: 6097.561,
   totalPax: 11,
 };
 
@@ -36,9 +36,9 @@ export const UI_TEXT = {
     cashTrackerSub: '总计 VND 3,100,000（分 3 次现金支付：第1天 VND 1,100,000 含 VND 100k 代买1箱 Aquafina 矿泉水；第2、4天各 VND 1,000,000）',
     cashPaidCount: '已付进度',
     converterTitle: '越南盾 VND ⇄ 马币 MYR 速算器',
-    converterSub: '参考汇率可手动修改（默认 1 MYR = 6,000 VND）',
+    converterSub: '参考汇率可手动修改（默认 1 MYR = 6,097.561 VND）',
     rateLabel: '汇率：1 MYR =',
-    resetRate: '恢复 6,000',
+    resetRate: '恢复 6,097.561',
     vndLabel: '越南盾 (VND)',
     myrLabel: '马来西亚令吉 (MYR)',
     presetsLabel: '常用金额快捷换算：',
@@ -137,9 +137,9 @@ export const UI_TEXT = {
     cashTrackerSub: 'Total VND 3,100,000 — 3 cash installments (Day 1: VND 1,100,000 incl. VND 100k for 1 carton Aquafina water; Day 2 & Day 4: VND 1,000,000 each)',
     cashPaidCount: 'Paid Progress',
     converterTitle: 'VND ⇄ MYR Quick Converter',
-    converterSub: 'Editable rate (default ~1 MYR = 6,000 VND)',
+    converterSub: 'Editable rate (default 1 MYR = 6,097.561 VND)',
     rateLabel: 'Rate: 1 MYR =',
-    resetRate: 'Reset 6,000',
+    resetRate: 'Reset 6,097.561',
     vndLabel: 'Vietnamese Dong (VND)',
     myrLabel: 'Malaysian Ringgit (MYR)',
     presetsLabel: 'One-tap VND presets:',

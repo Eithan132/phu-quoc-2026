@@ -326,7 +326,7 @@ function renderOverview() {
           <p class="section-sub">${escapeHtml(ui().converterSub)}</p>
           <div class="rate-row">
             <label for="rate-input">${escapeHtml(ui().rateLabel)}</label>
-            <input id="rate-input" class="rate-input" type="number" min="100" step="50" value="${state.rate}" />
+            <input id="rate-input" class="rate-input" type="number" min="100" step="any" value="${state.rate}" />
             <span>VND</span>
             <button type="button" class="btn btn-outline" id="reset-rate-btn">${escapeHtml(ui().resetRate)}</button>
           </div>
