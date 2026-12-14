@@ -6,6 +6,7 @@ import {
   GALLERIES,
   DAYS,
   VINWONDERS_RULES,
+  VINWONDERS_MAP_ZONES,
   RESTAURANTS,
   PRACTICAL_SPOTS,
   CHECKLIST_GROUPS,
@@ -26,6 +27,7 @@ const TAB_ORDER = [
   { id: 'day2', icon: '🚡' },
   { id: 'day3', icon: '🎢' },
   { id: 'day4', icon: '✈️' },
+  { id: 'parkmap', icon: '🗺️' },
   { id: 'food', icon: '🍜' },
   { id: 'checklist', icon: '✅' },
 ];
@@ -49,7 +51,12 @@ const state = {
     open: false,
     restaurantId: null,
   },
+  mapZoom: 1,
+  offlineReady: false,
+  isOnline: typeof navigator !== 'undefined' ? navigator.onLine : true,
 };
+
+let deferredInstallPrompt = null;
 
 let toastTimer = null;
 let countdownTimer = null;
@@ -348,7 +355,95 @@ function renderOverview() {
       </div>
     </section>
 
+    ${renderOfflineCard()}
+
     ${renderCarouselSection(state.activeGalleryId, true)}
+  `;
+}
+
+function renderOfflineCard() {
+  const pillClass = !state.isOnline
+    ? 'is-offline'
+    : state.offlineReady
+      ? 'is-ready'
+      : 'is-caching';
+  const pillText = !state.isOnline
+    ? ui().offlineStatusOffline
+    : state.offlineReady
+      ? ui().offlineStatusReady
+      : ui().offlineStatusCaching;
+
+  return `
+    <section class="section-block">
+      <article class="card offline-card">
+        <div class="section-head">
+          <h2 class="section-title">${escapeHtml(ui().offlineCardTitle)}</h2>
+          <span class="offline-status-pill ${pillClass}" id="offline-status-pill">${escapeHtml(pillText)}</span>
+        </div>
+        <div class="offline-tips">
+          <div>📱 ${escapeHtml(ui().offlineIosTip)}</div>
+          <div>🤖 ${escapeHtml(ui().offlineAndroidTip)}</div>
+        </div>
+        <p class="offline-note">${escapeHtml(ui().offlineNoteMaps)}</p>
+        <div class="card-actions" style="margin-top: 10px;">
+          <button type="button" class="btn btn-maps" id="pwa-install-btn" data-pwa-install ${deferredInstallPrompt ? '' : 'hidden'}>${escapeHtml(ui().offlineInstallBtn)}</button>
+        </div>
+      </article>
+    </section>
+  `;
+}
+
+function renderParkMap() {
+  const zoomPct = Math.round(state.mapZoom * 100);
+  const fullCaption = ui().parkMapTitle;
+  return `
+    <div class="day-banner">
+      <span class="day-banner-date">🗺️ ${escapeHtml(ui().tabs.parkmap.full)}</span>
+      <h1>${escapeHtml(ui().parkMapTitle)}</h1>
+      <p>${escapeHtml(ui().parkMapSub)}</p>
+      <div class="day-banner-cta">
+        <button type="button" class="btn btn-menu" data-tab="day3">${escapeHtml(ui().parkMapBackDay3)}</button>
+      </div>
+    </div>
+
+    <section class="section-block card">
+      <div class="park-map-toolbar">
+        <button type="button" class="btn btn-outline" data-map-zoom="out">${escapeHtml(ui().parkMapZoomOut)}</button>
+        <span class="park-map-zoom-val" id="park-map-zoom-val">${zoomPct}%</span>
+        <button type="button" class="btn btn-outline" data-map-zoom="in">${escapeHtml(ui().parkMapZoomIn)}</button>
+        <button type="button" class="btn btn-copy" data-map-zoom="reset">${escapeHtml(ui().parkMapZoomReset)}</button>
+        <button type="button" class="btn btn-maps" data-lightbox-single-src="./assets/vinwonders-park-map.jpg" data-lightbox-single-cap="${escapeHtml(fullCaption)}">${escapeHtml(ui().parkMapFullscreen)}</button>
+      </div>
+      <div class="park-map-viewport" id="park-map-viewport">
+        <img id="park-map-img" class="park-map-img" src="./assets/vinwonders-park-map.jpg" alt="${escapeHtml(fullCaption)}" style="width: ${zoomPct}%" />
+      </div>
+      <p class="park-map-hint">${escapeHtml(ui().parkMapDragHint)}</p>
+    </section>
+
+    <section class="section-block">
+      <div class="section-head">
+        <h2 class="section-title">${escapeHtml(ui().parkMapRouteTitle)}</h2>
+      </div>
+      <div class="zone-grid">
+        ${VINWONDERS_MAP_ZONES.map(
+          (z) => `
+          <article class="card zone-card">
+            <div class="zone-head">
+              <h3>${escapeHtml(t(z.title))}</h3>
+              <span class="zone-time">${escapeHtml(z.time)}</span>
+            </div>
+            <div class="zone-pins">
+              ${z.pins.map((p) => `<span class="zone-pin-pill">${escapeHtml(p)}</span>`).join('')}
+            </div>
+            <p class="zone-note">${escapeHtml(t(z.note))}</p>
+          </article>`
+        ).join('')}
+      </div>
+      <div class="card-actions" style="margin-top: 14px;">
+        <a class="btn btn-maps" href="https://www.google.com/maps/search/?api=1&query=VinWonders+Phu+Quoc" target="_blank" rel="noopener noreferrer">📍 ${escapeHtml(ui().openMaps)} · VinWonders Phú Quốc</a>
+        <button type="button" class="btn btn-menu" data-tab="day3">${escapeHtml(ui().parkMapBackDay3)}</button>
+      </div>
+    </section>
   `;
 }
 
@@ -489,6 +584,11 @@ function renderDay(dayId) {
       <span class="day-banner-date">${escapeHtml(t(day.dateShort))}</span>
       <h1>${escapeHtml(t(day.title))}</h1>
       <p>${escapeHtml(t(day.subtitle))}</p>
+      ${
+        day.id === 'day3'
+          ? `<div class="day-banner-cta"><button type="button" class="btn btn-menu" data-tab="parkmap">${escapeHtml(ui().day3OpenParkMap)}</button></div>`
+          : ''
+      }
     </div>
 
     ${renderCarouselSection(day.galleryId, false)}
@@ -636,6 +736,7 @@ function buildPrintAllHtml() {
     <section class="print-section print-section-break">${renderDay('day2')}</section>
     <section class="print-section print-section-break">${renderDay('day3')}</section>
     <section class="print-section print-section-break">${renderDay('day4')}</section>
+    <section class="print-section print-section-break">${renderParkMap()}</section>
     <section class="print-section print-section-break">${renderFoodAndInfo()}</section>
     <section class="print-section print-section-break">${renderChecklist()}</section>
   `;
@@ -715,6 +816,7 @@ function renderMain() {
 
   let contentHtml = '';
   if (state.tab === 'overview') contentHtml = renderOverview();
+  else if (state.tab === 'parkmap') contentHtml = renderParkMap();
   else if (state.tab === 'food') contentHtml = renderFoodAndInfo();
   else if (state.tab === 'checklist') contentHtml = renderChecklist();
   else contentHtml = renderDay(state.tab);
@@ -1139,6 +1241,32 @@ function bindGlobalEvents() {
       return;
     }
 
+    const zoomBtn = e.target.closest('[data-map-zoom]');
+    if (zoomBtn) {
+      const action = zoomBtn.getAttribute('data-map-zoom');
+      if (action === 'in') state.mapZoom = Math.min(3, Math.round((state.mapZoom + 0.5) * 10) / 10);
+      else if (action === 'out') state.mapZoom = Math.max(1, Math.round((state.mapZoom - 0.5) * 10) / 10);
+      else state.mapZoom = 1;
+      const zoomPct = Math.round(state.mapZoom * 100);
+      const mapImg = document.getElementById('park-map-img');
+      const zoomVal = document.getElementById('park-map-zoom-val');
+      if (mapImg) mapImg.style.width = `${zoomPct}%`;
+      if (zoomVal) zoomVal.textContent = `${zoomPct}%`;
+      return;
+    }
+
+    const pwaBtn = e.target.closest('[data-pwa-install]');
+    if (pwaBtn && deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice
+        .then(() => {
+          deferredInstallPrompt = null;
+          updateOfflineBannerDom();
+        })
+        .catch(() => {});
+      return;
+    }
+
     const tabBtn = e.target.closest('[data-tab]');
     if (tabBtn) {
       switchTab(tabBtn.getAttribute('data-tab'));
@@ -1293,11 +1421,60 @@ function bindGlobalEvents() {
   });
 }
 
+function updateOfflineBannerDom() {
+  const pill = document.getElementById('offline-status-pill');
+  if (pill) {
+    pill.classList.remove('is-ready', 'is-offline', 'is-caching');
+    if (!state.isOnline) {
+      pill.classList.add('is-offline');
+      pill.textContent = ui().offlineStatusOffline;
+    } else if (state.offlineReady) {
+      pill.classList.add('is-ready');
+      pill.textContent = ui().offlineStatusReady;
+    } else {
+      pill.classList.add('is-caching');
+      pill.textContent = ui().offlineStatusCaching;
+    }
+  }
+  const installBtn = document.getElementById('pwa-install-btn');
+  if (installBtn) {
+    installBtn.hidden = !deferredInstallPrompt;
+  }
+}
+
+function initOfflinePwa() {
+  window.addEventListener('online', () => {
+    state.isOnline = true;
+    updateOfflineBannerDom();
+  });
+  window.addEventListener('offline', () => {
+    state.isOnline = false;
+    updateOfflineBannerDom();
+  });
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    updateOfflineBannerDom();
+  });
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker
+      .register('./sw.js')
+      .then(() => navigator.serviceWorker.ready)
+      .then(() => {
+        state.offlineReady = true;
+        updateOfflineBannerDom();
+      })
+      .catch(() => {});
+  }
+}
+
 function init() {
   applyRootPreferences();
   renderTabs();
   renderMain();
   bindGlobalEvents();
+  initOfflinePwa();
   countdownTimer = setInterval(updateCountdownDom, 1000);
 }
 
