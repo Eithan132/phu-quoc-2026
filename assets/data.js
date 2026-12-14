@@ -73,6 +73,17 @@ export const UI_TEXT = {
       checklist: '富国岛家庭游-行前打包清单',
       all: '富国岛11人家庭游完整攻略-2026',
     },
+    viewMenu: '查看菜单',
+    menuModalTitleSuffix: '参考菜单',
+    menuHoursLabel: '营业时间',
+    menuTipTitle: '👨‍👩‍👧‍👦 11人点餐建议',
+    menuMapsPhotos: '在 Google 地图查看实拍菜单与导航',
+    menuOfficialLink: '查看官方完整菜单',
+    menuClose: '关闭菜单',
+    menuTags: { must: '⭐ 必点', mild: '👶 长辈/小孩推荐', spicy: '🌶️ 微辣' },
+    menuDisclaimerPrefix: '参考菜单与约略价格（按当前汇率 1 RM =',
+    menuDisclaimerSuffix: 'VND 换算），现场菜品与时价请以餐厅当日菜单为准。',
+    menuMarketPrice: '时价',
   },
   en: {
     brandTitle: 'Phu Quoc Family Guide',
@@ -142,6 +153,17 @@ export const UI_TEXT = {
       checklist: 'PhuQuoc-Family-Checklist',
       all: 'PhuQuoc-11Pax-Full-Travel-Guide-2026',
     },
+    viewMenu: 'View Menu',
+    menuModalTitleSuffix: 'Reference Menu',
+    menuHoursLabel: 'Hours',
+    menuTipTitle: '👨‍👩‍👧‍👦 11-Pax Ordering Tip',
+    menuMapsPhotos: 'View Live Menu & Photos on Google Maps',
+    menuOfficialLink: 'Open Official Full Menu',
+    menuClose: 'Close Menu',
+    menuTags: { must: '⭐ Must-Try', mild: '👶 Mild / Senior & Kid Friendly', spicy: '🌶️ Mild Spicy' },
+    menuDisclaimerPrefix: 'Reference menu & approx. prices (converted at 1 RM =',
+    menuDisclaimerSuffix: 'VND). Live dishes and seasonal seafood prices follow the restaurant menu.',
+    menuMarketPrice: 'Market price',
   },
 };
 
@@ -459,6 +481,7 @@ export const DAYS = [
           en: 'Sunset Town seafood & meat grill, ~RM 20–45/pax.',
         },
         place: 'Phố Nướng',
+        menuId: 'pho-nuong',
         mapsUrl: 'https://www.google.com/maps/place/Ph%E1%BB%91+N%C6%B0%E1%BB%9Bng+%2F+seafood+%26+meat+grill/@10.0373548,103.9979783,15z/data=!3m1!4b1!4m6!3m5!1s0x31a7970035cb6c1d:0x5bf0c743e07b2df0!8m2!3d10.037355!4d104.0082781!16s%2Fg%2F11y7cl7gjp',
       },
       {
@@ -548,6 +571,7 @@ export const DAYS = [
           zh: '准时 12:00 PM 办理退房，将所有大件行李寄存于礼宾部（顺手把全部行李牌拍一张照留底），接着在日落小镇享空调室内正餐（步行 4 分钟到 Cơm Gia Đình Việt - Tây Hồ 越式家常菜）。',
           en: 'Check out at 12:00 PM sharp, store all luggage with the concierge (snap one photo of all claim tags), and have an air-conditioned sit-down lunch in Sunset Town (Cơm Gia Đình Việt - Tây Hồ, 4-min walk).',
         },
+        menuId: 'tay-ho',
         mapsLinks: [
           { place: 'La Festa Concierge', url: 'https://www.google.com/maps/search/?api=1&query=La+Festa+Phu+Quoc+Curio+Collection+by+Hilton' },
           { place: 'Cơm Gia Đình Việt - Tây Hồ', url: 'https://www.google.com/maps/place/C%C6%A1m+Gia+%C4%90%C3%ACnh+Vi%E1%BB%87t+-+T%C3%A2y+H%E1%BB%93+Restaurant/@10.0310123,104.0037781,17z/data=!3m1!4b1!4m6!3m5!1s0x31a78b3ead141db3:0xae11749a011cb072!8m2!3d10.0310123!4d104.006353!16s%2Fg%2F11z8phvlwx' },
@@ -613,6 +637,7 @@ export const DAYS = [
           en: 'Free Boss Hotel shuttle both ways (~RM 32–48/pax).',
         },
         place: 'Lá Restaurant',
+        menuId: 'la-restaurant',
         mapsUrl: 'https://www.google.com/maps/search/?api=1&query=La+Restaurant+Corona+Food+Center+Phu+Quoc',
       },
       {
@@ -780,6 +805,7 @@ export const DAYS = [
           en: 'Hop on a buggy if waiting, or walk ~12–15 min. Send 2 adults ahead to claim 11 AC seats & pre-order Lotteria.',
         },
         place: 'Lotteria VinWonders',
+        menuId: 'lotteria',
         mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Lotteria+VinWonders+Phu+Quoc',
       },
       {
@@ -793,6 +819,7 @@ export const DAYS = [
           en: 'European Ave AC fast-food lunch (~RM 8–16/pax).',
         },
         place: 'Lotteria VinWonders',
+        menuId: 'lotteria',
         mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Lotteria+VinWonders+Phu+Quoc',
       },
       {
@@ -975,6 +1002,7 @@ export const DAYS = [
       {
         time: '6:45–8:45 PM',
         photo: './images/bun-quay-kien-xay.jpg',
+        menuId: 'bun-quay',
         split: {
           badge: { zh: '🍜 弹性晚餐 · 9:30 PM 打烊', en: '🍜 Flexible Dinner · Closes 9:30 PM' },
           heading: { zh: 'Bún Quậy Kiến Xây 现烫海鲜拌粉（大世界店，~RM 12–18/人）', en: 'Flexible Dinner at Bún Quậy Kiến Xây (Grand World, closes 9:30 PM, ~RM 12–18/pax)' },
@@ -1152,11 +1180,37 @@ export const RESTAURANTS = [
     dayBadge: { zh: '第1天 晚餐 · 5:50–7:15 PM', en: 'Day 1 Dinner · 5:50–7:15 PM' },
     priceRange: '~RM 20–45 / pax',
     image: './images/pho-nuong.jpg',
-    area: { zh: '日落小镇 Sunset Town', en: 'Sunset Town (New An Thoi)' },
+    area: { zh: '日落小镇 Sunset Town (AT60 Đại lộ New)', en: 'Sunset Town (AT60 Đại lộ New, An Thới)' },
+    hours: { zh: '11:00 AM – 11:00 PM', en: '11:00 AM – 11:00 PM' },
     highlights: {
       zh: '地道人气海鲜与炭烤肉类，推荐烤大虾、葱油扇贝、烤鱿鱼；比海边景区价格实在（建议优先订室内座）。',
       en: 'Sunset Town seafood & meat grill — grilled prawns, scallops & squid, great local value compared to waterfront tourist traps.',
     },
+    menuTip: {
+      zh: '11人建议请店家优先安排室内或风扇拼桌；炭烤海鲜按份或 500g 点单，先点蒜蓉濑尿虾、炭烤大虾、葱油扇贝与烤鱿鱼，再配炒青菜和海鲜炒饭分享，比海边景观店实惠很多。',
+      en: 'Ask for indoor or fan-cooled tables together for 11 pax. Charcoal seafood is ordered by portion or 500g — start with garlic-chili mantis shrimp, grilled prawns, scallion scallops & squid, plus fried rice and morning glory to share.',
+    },
+    menuCategories: [
+      {
+        title: { zh: '🔥 炭烤海鲜招牌', en: '🔥 Charcoal-Grilled Seafood' },
+        items: [
+          { name: { zh: '蒜蓉辣椒炒濑尿虾', en: 'Garlic-Chili Mantis Shrimp' }, vnName: 'Tôm tít cháy tỏi ớt', vndRange: [450000, 500000], unit: { zh: '/ 500g', en: '/ 500g' }, tag: 'must' },
+          { name: { zh: '炭烤鲜大虾 / 蒜蓉牛油虾', en: 'Charcoal or Garlic-Butter Prawns' }, vnName: 'Tôm sú nướng / nướng bơ tỏi', vndRange: [220000, 320000], unit: { zh: '/ 份', en: '/ plate' }, tag: 'must' },
+          { name: { zh: '葱油花生烤扇贝', en: 'Grilled Scallops w/ Scallion Oil & Peanuts' }, vnName: 'Sò điệp nướng mỡ hành', vndRange: [120000, 180000], unit: { zh: '/ 份', en: '/ plate' }, tag: 'must' },
+          { name: { zh: '清蒸或炭烤鲜鱿鱼', en: 'Steamed or Grilled Squid' }, vnName: 'Mực ống hấp / nướng', vndRange: [250000, 280000], unit: { zh: '/ 份', en: '/ plate' }, tag: 'mild' },
+          { name: { zh: '葱油 / 芝士烤生蚝', en: 'Grilled Oysters (Scallion or Cheese)' }, vnName: 'Hàu nướng mỡ hành / phô mai', vndRange: [120000, 160000], unit: { zh: '/ 份', en: '/ plate' } },
+        ],
+      },
+      {
+        title: { zh: '🥩 炭火烤肉 & 主食配菜', en: '🥩 BBQ Skewers, Rice & Drinks' },
+        items: [
+          { name: { zh: '秘制炭烤肉串', en: 'Marinated Charcoal BBQ Skewers' }, vnName: 'Thịt xiên nướng BBQ', vndRange: [120000, 180000], unit: { zh: '/ 份', en: '/ plate' }, tag: 'mild' },
+          { name: { zh: '蒜炒空心菜', en: 'Garlic Stir-Fried Morning Glory' }, vnName: 'Rau muống xào tỏi', vndRange: [70000, 95000], tag: 'mild' },
+          { name: { zh: '海鲜炒饭 / 蒜蓉炒饭', en: 'Seafood or Garlic Fried Rice' }, vnName: 'Cơm chiên hải sản / tỏi', vndRange: [120000, 160000], tag: 'mild' },
+          { name: { zh: '越南冰啤酒 / 鲜椰子', en: 'Cold Local Beer or Fresh Coconut' }, vnName: 'Bia Saigon / Tiger / Dừa tươi', vndRange: [25000, 45000] },
+        ],
+      },
+    ],
     mapsUrl: 'https://www.google.com/maps/place/Ph%E1%BB%91+N%C6%B0%E1%BB%9Bng+%2F+seafood+%26+meat+grill/@10.0373548,103.9979783,15z/data=!3m1!4b1!4m6!3m5!1s0x31a7970035cb6c1d:0x5bf0c743e07b2df0!8m2!3d10.037355!4d104.0082781!16s%2Fg%2F11y7cl7gjp',
   },
   {
@@ -1166,11 +1220,38 @@ export const RESTAURANTS = [
     dayBadge: { zh: '第2天 午餐 · 12:00–1:20 PM', en: 'Day 2 Lunch · 12:00–1:20 PM' },
     priceRange: '~RM 20–30 / pax',
     image: './images/com-gia-dinh-tay-ho.jpg',
-    area: { zh: '距 La Festa 步行 4 分钟', en: '4-min walk from La Festa' },
+    area: { zh: '21 Amalfi · 距 La Festa 步行 4 分钟', en: '21 Amalfi · 4-min walk from La Festa' },
+    hours: { zh: '10:00 AM – 11:00 PM', en: '10:00 AM – 11:00 PM' },
     highlights: {
       zh: '舒适空调环境，地道越式家庭合菜配白饭，口味温和不辣，非常照顾家中长辈和小朋友口味。',
       en: '4-min walk from La Festa with indoor AC; comforting Vietnamese family dishes & rice, very senior- and kid-friendly.',
     },
+    menuTip: {
+      zh: '距 La Festa 步行仅 4 分钟且室内有空调！主打越式家庭合菜，口味温和不辣；11人建议分两桌各点 4–5 道热菜 + 1 锅汤 + 白饭，也可给长辈/小孩单点热腾腾的越南牛肉河粉。',
+      en: 'Only a 4-minute air-conditioned walk from La Festa! Best shared family-style across two tables (4–5 dishes + 1 soup + steamed rice per table), with individual Phở Bò bowls great for seniors and kids.',
+    },
+    menuCategories: [
+      {
+        title: { zh: '🍲 越式家常招牌热菜', en: '🍲 Home-Style Claypot & Seafood' },
+        items: [
+          { name: { zh: '砂锅焦糖红烧肉', en: 'Claypot Caramelized Pork Belly' }, vnName: 'Thịt kho tộ', vndRange: [130000, 180000], tag: 'must' },
+          { name: { zh: '砂锅胡椒焖鱼', en: 'Claypot Braised Fish w/ Pepper' }, vnName: 'Cá kho tộ', vndRange: [140000, 190000], tag: 'mild' },
+          { name: { zh: '鱼露酥炸鱿鱼', en: 'Crispy Fish-Sauce Fried Squid' }, vnName: 'Mực chiên nước mắm', vndRange: [180000, 230000], tag: 'must' },
+          { name: { zh: '蒜蓉爆炒鲜虾', en: 'Garlic Stir-Fried Prawns' }, vnName: 'Tôm cháy tỏi', vndRange: [190000, 250000] },
+          { name: { zh: '富国青胡椒炒章鱼', en: 'Stir-Fried Octopus w/ Phu Quoc Green Pepper' }, vnName: 'Bạch tuộc cháy tiêu xanh', vndRange: [190000, 250000], tag: 'spicy' },
+        ],
+      },
+      {
+        title: { zh: '🍜 粉面、煎饼与汤菜', en: '🍜 Phở, Pancakes, Soups & Veggies' },
+        items: [
+          { name: { zh: '招牌牛肉河粉', en: 'Beef Phở Noodle Soup' }, vnName: 'Phở Bò', vndRange: [80000, 110000], tag: 'mild' },
+          { name: { zh: '南部脆煎饼', en: 'Crispy Vietnamese Savory Pancake' }, vnName: 'Bánh Xèo', vndRange: [90000, 130000], tag: 'must' },
+          { name: { zh: '酥炸海鲜春卷', en: 'Crispy Seafood Spring Rolls' }, vnName: 'Chả giò hải sản', vndRange: [95000, 130000], tag: 'mild' },
+          { name: { zh: '蒜蓉炒空心菜', en: 'Garlic Morning Glory' }, vnName: 'Rau muống xào tỏi', vndRange: [70000, 95000], tag: 'mild' },
+          { name: { zh: '越式酸鱼汤 + 家庭白饭', en: 'Sweet-Sour Fish Soup & Steamed Rice' }, vnName: 'Canh chua cá / Cơm trắng', vndRange: [120000, 180000], tag: 'mild' },
+        ],
+      },
+    ],
     mapsUrl: 'https://www.google.com/maps/place/C%C6%A1m+Gia+%C4%90%C3%ACnh+Vi%E1%BB%87t+-+T%C3%A2y+H%E1%BB%93+Restaurant/@10.0310123,104.0037781,17z/data=!3m1!4b1!4m6!3m5!1s0x31a78b3ead141db3:0xae11749a011cb072!8m2!3d10.0310123!4d104.006353!16s%2Fg%2F11z8phvlwx',
   },
   {
@@ -1181,10 +1262,36 @@ export const RESTAURANTS = [
     priceRange: '~RM 32–48 / pax',
     image: './images/la-restaurant.jpg',
     area: { zh: '大世界北端 Corona Food Center', en: 'Grand World / Corona Food Center' },
+    hours: { zh: '10:30 AM – 10:00 PM', en: '10:30 AM – 10:00 PM' },
     highlights: {
       zh: '享受 Boss Hotel **免费来回接驳车**，环境舒适雅致，第2晚全员聚餐好选择。',
       en: 'Includes **free Boss Hotel shuttle both ways**; comfortable setting for our Day 2 family treat dinner.',
     },
+    menuTip: {
+      zh: '入住时向 Boss Hotel 前台确认 7:00 PM 免费来回穿梭车！11人聚餐推荐直接点 1–2 份家庭多人合菜套餐，或单点招牌江叶鸡肉火锅 + 鱼露蒸走地鸡 + 南部脆煎饼 + 海鲜炒饭。',
+      en: 'Confirm your free 7:00 PM round-trip shuttle at Boss Hotel reception. Great for 11 pax: order 1–2 family sharing sets, or go à la carte with Chicken Lá Giang Hotpot, Steamed Fish-Sauce Chicken, Bánh Xèo & Seafood Fried Rice.',
+    },
+    menuCategories: [
+      {
+        title: { zh: '🥘 招牌越式火锅', en: '🥘 Signature Vietnamese Hotpots' },
+        items: [
+          { name: { zh: '招牌江叶酸鸡火锅', en: 'Chicken Hotpot w/ Sour Lá Giang Leaves' }, vnName: 'Lẩu gà lá giang', vndRange: [350000, 480000], unit: { zh: '/ 锅', en: '/ pot' }, tag: 'must' },
+          { name: { zh: '蒌叶香鸡火锅', en: 'Chicken Hotpot w/ Wild Betel Leaves' }, vnName: 'Lẩu gà lá lốt', vndRange: [350000, 480000], unit: { zh: '/ 锅', en: '/ pot' } },
+          { name: { zh: '富国岛鲜海鲜火锅', en: 'Phu Quoc Fresh Seafood Hotpot' }, vnName: 'Lẩu hải sản Phú Quốc', vndRange: [420000, 580000], unit: { zh: '/ 锅', en: '/ pot' }, tag: 'must' },
+        ],
+      },
+      {
+        title: { zh: '🍗 招牌主菜与配菜', en: '🍗 Signature Mains & Sides' },
+        items: [
+          { name: { zh: '富国鱼露蒸走地鸡', en: 'Steamed Free-Range Chicken w/ Phu Quoc Fish Sauce' }, vnName: 'Gà hấp nước mắm Phú Quốc', vndRange: [280000, 380000], tag: 'mild' },
+          { name: { zh: '椒盐炭烤鸡', en: 'Salt & Chili Grilled Chicken' }, vnName: 'Gà nướng muối ớt', vndRange: [260000, 360000], tag: 'spicy' },
+          { name: { zh: '南部酥脆越式煎饼', en: 'Southern Crispy Bánh Xèo' }, vnName: 'Bánh Xèo miền Nam', vndRange: [120000, 160000], tag: 'must' },
+          { name: { zh: '河内烤肉米线', en: 'Hanoi Grilled Pork Vermicelli' }, vnName: 'Bún Chả Hà Nội', vndRange: [130000, 175000], tag: 'mild' },
+          { name: { zh: '海鲜炒饭', en: 'Seafood Fried Rice' }, vnName: 'Cơm chiên hải sản', vndRange: [160000, 220000], tag: 'mild' },
+          { name: { zh: '蒜炒空心菜', en: 'Garlic Morning Glory' }, vnName: 'Rau muống xào tỏi', vnd: 99000, tag: 'mild' },
+        ],
+      },
+    ],
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=La+Restaurant+Corona+Food+Center+Phu+Quoc',
   },
   {
@@ -1195,10 +1302,42 @@ export const RESTAURANTS = [
     priceRange: '~RM 8–16 / pax',
     image: './images/lotteria-vinwonders.jpg',
     area: { zh: 'VinWonders 欧洲大道', en: 'VinWonders European Avenue' },
+    hours: { zh: '9:00 AM – 7:00 PM', en: '9:00 AM – 7:00 PM' },
+    officialMenuUrl: 'https://www.lotteria.vn/menu',
     highlights: {
       zh: '园内空调避暑午餐首选，11:45 AM 派 2 位大人提前过去占 11 人座并先点餐，省时高效。',
       en: 'Fast AC lunch right inside VinWonders; send 2 adults ahead at 11:45 AM to secure 11 seats & pre-order.',
     },
+    menuTip: {
+      zh: '11:45 AM 派 2 位大人提前去占 11 人冷气大桌并先点单！11人最省时省钱组合：点 2–3 套 Ron Rang 多人分享餐，再补几份意面/米饭或单人套餐；乐园分店价格可能比市区门店略浮约 10–15%。',
+      en: 'Send 2 adults at 11:45 AM to hold 11 AC seats and pre-order! Best value for 11 pax: 2–3 Ron Rang group combos plus extra spaghetti/rice bowls or individual burger sets (theme-park prices may run ~10–15% higher than city outlets).',
+    },
+    menuCategories: [
+      {
+        title: { zh: '👨‍👩‍👧‍👦 家庭多人分享餐', en: '👨‍👩‍👧‍👦 Family Sharing Combos' },
+        items: [
+          { name: { zh: '欢乐3人餐（3块炸鸡+2份意面+薯条+3饮品）', en: '3-Pax Combo (3pc Chicken, 2 Spaghetti, Fries & 3 Drinks)' }, vnName: 'Combo Rộn Ràng 1', vnd: 185000, tag: 'must' },
+          { name: { zh: '欢乐4人餐（4块炸鸡+烤肉堡+鲜虾堡+摇摇薯条+4饮品）', en: '4-Pax Combo (4pc Chicken, Bulgogi & Shrimp Burgers, Shake Fries & 4 Drinks)' }, vnName: 'Combo Rộn Ràng 2', vnd: 280000, tag: 'must' },
+        ],
+      },
+      {
+        title: { zh: '🍗 单人炸鸡与汉堡套餐', en: '🍗 Individual Chicken & Burger Sets' },
+        items: [
+          { name: { zh: '双块炸鸡套餐（2块炸鸡+薯条+饮品）', en: '2-Pc Fried Chicken Set (Fries & Drink)' }, vnName: 'Gà Rán Phần', vnd: 89000, tag: 'mild' },
+          { name: { zh: '风味炸鸡套餐（芝士 / 甜辣 / 酱油）', en: 'Flavored Chicken Set (Cheese / Hot-Sweet / Soy)' }, vnName: 'Gà Sốt Phô Mai / HS / Đậu', vnd: 96000 },
+          { name: { zh: '鲜虾汉堡套餐', en: 'Shrimp Burger Combo' }, vnName: 'Combo Burger Tôm', vnd: 85000, tag: 'mild' },
+          { name: { zh: '韩式烤牛肉汉堡套餐', en: 'Bulgogi Beef Burger Combo' }, vnName: 'Combo Burger Bulgogi', vnd: 85000, tag: 'mild' },
+        ],
+      },
+      {
+        title: { zh: '🍝 单点炸鸡与饭面', en: '🍝 À La Carte, Pasta & Rice' },
+        items: [
+          { name: { zh: '单块炸鸡（原味 / 辣味）', en: 'Single Chicken Piece (Crispy / Spicy)' }, vnName: 'Gà Rán Lẻ', vnd: 37000 },
+          { name: { zh: '鲜虾 / 烤牛肉 / 鸡排汉堡（单点）', en: 'Shrimp, Bulgogi, or L-Chicken Burger' }, vnName: 'Burger Tôm / Bulgogi / L-Chicken', vndRange: [50000, 55000], tag: 'mild' },
+          { name: { zh: '番茄肉酱意面 / 烤牛肉饭 / 鸡肉饭', en: 'Spaghetti, Beef Rice or Chicken Rice' }, vnName: 'Mì Ý / Cơm Bò / Cơm Gà', vndRange: [45000, 65000], tag: 'mild' },
+        ],
+      },
+    ],
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Lotteria+VinWonders+Phu+Quoc',
   },
   {
@@ -1208,11 +1347,39 @@ export const RESTAURANTS = [
     dayBadge: { zh: '第3天 晚餐 · 6:45–8:45 PM', en: 'Day 3 Dinner · 6:45–8:45 PM' },
     priceRange: '~RM 12–18 / pax',
     image: './images/bun-quay-kien-xay.jpg',
-    area: { zh: '富国大世界上海区 SA-01-43', en: 'Grand World (Shanghai Quarter)' },
+    area: { zh: '富国大世界上海区 SA-01-43', en: 'Grand World (Shanghai Quarter SA-01-43)' },
+    hours: { zh: '7:00 AM – 9:30 PM（准时打烊）', en: '7:00 AM – 9:30 PM (Closes 9:30 PM sharp)' },
     highlights: {
       zh: '富国岛必吃特色手工鱼饼鲜虾鱿鱼拌粉！**晚上 9:30 PM 准时打烊**，支持 A/B 组弹性分批或 7:45 PM 全员同吃。',
       en: 'Iconic Phu Quoc freshly stirred seafood noodles; **closes 9:30 PM** — flexible Option A (separate) or Option B (all 11 at 7:45 PM).',
     },
+    menuTip: {
+      zh: '体验富国岛特色：先在柜台点碗付款 → 到自助酱料台把青桔、盐、糖与少许辣椒快速搅拌起泡（不吃辣可不加辣椒）→ 领取现压现烫鲜汤米粉，必配冰甘蔗汁！注：传统做法不配生菜，9:30 PM 准时打烊。',
+      en: 'How to enjoy: pay at the counter → whip calamansi, salt, sugar & optional chili at the DIY sauce bar until frothy (skip chili for mild!) → pick up your freshly pressed seafood noodle bowl + iced sugarcane juice. Closes 9:30 PM sharp.',
+    },
+    menuCategories: [
+      {
+        title: { zh: '🍜 招牌现烫海鲜拌粉', en: '🍜 Signature Stirred Noodle Bowls' },
+        items: [
+          { name: { zh: '全料豪华拌粉（虾滑+鱼饼+鲜鱿鱼+牛肉）', en: 'Full Combo Bowl (Shrimp & Fish Paste + Squid + Beef)' }, vnName: 'Bún Quậy Thập Cẩm Đầy Đủ', vnd: 110000, tag: 'must' },
+          { name: { zh: '海鲜牛肉拌粉（虾滑+鲜鱿鱼+牛肉）', en: 'Seafood & Beef Bowl (Shrimp Paste + Squid + Beef)' }, vnName: 'Bún Quậy Tôm Mực Bò', vnd: 100000 },
+          { name: { zh: '传统招牌拌粉（虾滑+鱼饼+鲜鱿鱼）', en: 'Traditional Bowl (Shrimp & Fish Paste + Squid)' }, vnName: 'Bún Quậy Truyền Thống', vnd: 90000, tag: 'must' },
+          { name: { zh: '虾鱼牛肉拌粉（虾滑+鱼饼+牛肉）', en: 'Surf & Turf Bowl (Shrimp & Fish Paste + Beef)' }, vnName: 'Bún Quậy Tôm Cá Bò', vnd: 85000, tag: 'mild' },
+          { name: { zh: '经典基础拌粉（虾滑+鱼饼）', en: 'Classic Basic Bowl (Shrimp & Fish Paste Only)' }, vnName: 'Bún Quậy Cơ Bản', vnd: 60000, tag: 'mild' },
+          { name: { zh: '招牌牛肉米粉', en: 'Full Beef Noodle Bowl' }, vnName: 'Bún Bò', vnd: 90000, tag: 'mild' },
+        ],
+      },
+      {
+        title: { zh: '🥤 加料单点与饮品', en: '🥤 Extra Toppings & Drinks' },
+        items: [
+          { name: { zh: '单点虾滑 + 鲜鱿鱼拼盘', en: 'Side Portion: Shrimp Paste & Squid' }, vnName: 'Chả tôm + mực thêm', vnd: 75000 },
+          { name: { zh: '单点虾滑 / 鱼饼拼盘', en: 'Side Portion: Shrimp & Fish Paste' }, vnName: 'Chả tôm + chả cá thêm', vnd: 70000, tag: 'mild' },
+          { name: { zh: '招牌鲜榨冰甘蔗汁', en: 'Fresh Iced Sugarcane Juice' }, vnName: 'Nước mía', vnd: 18000, tag: 'must' },
+          { name: { zh: '豆奶 / Pepsi / 7Up 汽水', en: 'Soy Milk / Pepsi / 7Up' }, vnName: 'Sữa đậu nành / Nước ngọt', vnd: 18000 },
+          { name: { zh: '矿泉水', en: 'Bottled Water' }, vnName: 'Nước suối', vnd: 12000 },
+        ],
+      },
+    ],
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Bun+Quay+Kien+Xay+Grand+World+Phu+Quoc',
   },
 ];

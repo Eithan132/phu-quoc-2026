@@ -45,6 +45,10 @@ const state = {
     photos: [],
     index: 0,
   },
+  menuModal: {
+    open: false,
+    restaurantId: null,
+  },
 };
 
 let toastTimer = null;
@@ -418,6 +422,9 @@ function renderDay(dayId) {
           item.split.rightMaps ||
           (item.mapsUrl ? [{ place: item.place, url: item.mapsUrl }] : []);
         const splitTopPhoto = renderPhotoThumb(item.photo, item.split.heading, 'tl-photo-wrap split-top-photo');
+        const splitTopMenu = item.menuId
+          ? `<div class="card-actions split-top-actions">${renderMenuButton(item.menuId)}</div>`
+          : '';
 
         return `
           <article class="tl-item has-split">
@@ -427,6 +434,7 @@ function renderDay(dayId) {
             </div>
             <h3 class="tl-title">${escapeHtml(t(item.split.heading))}</h3>
             ${splitTopPhoto}
+            ${splitTopMenu}
             <div class="split-grid">
               <div class="split-box group-left">
                 ${renderPhotoThumb(item.split.leftPhoto, item.split.leftTitle, 'split-photo-wrap')}
@@ -466,6 +474,7 @@ function renderDay(dayId) {
               ${metaHtml}
               <p class="tl-detail">${escapeHtml(t(item.detail))}</p>
               <div class="card-actions">
+                ${renderMenuButton(item.menuId)}
                 ${renderMapButtons(links)}
               </div>
             </div>
@@ -520,6 +529,7 @@ function renderFoodAndInfo() {
               <div class="rest-area">📍 ${escapeHtml(t(r.area))}</div>
               <p class="rest-notes">${renderBold(t(r.highlights))}</p>
               <div class="card-actions">
+                ${renderMenuButton(r.id)}
                 <a class="btn btn-maps" href="${escapeHtml(r.mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 ${escapeHtml(ui().openMaps)}</a>
               </div>
             </div>
@@ -865,6 +875,153 @@ function switchTab(tabId) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+function getRestaurantById(restaurantId) {
+  if (!restaurantId) return null;
+  return RESTAURANTS.find((r) => r.id === restaurantId) || null;
+}
+
+function renderMenuButton(restaurantId) {
+  const r = getRestaurantById(restaurantId);
+  if (!r) return '';
+  return `<button type="button" class="btn btn-menu" data-open-menu="${escapeHtml(r.id)}">📖 ${escapeHtml(ui().viewMenu)}</button>`;
+}
+
+function formatVndCompact(vnd) {
+  return `${Math.round(vnd).toLocaleString('en-US')} ₫`;
+}
+
+function formatRmApprox(vnd) {
+  const rm = vnd / state.rate;
+  return rm < 10 ? rm.toFixed(1).replace(/\.0$/, '') : String(Math.round(rm));
+}
+
+function formatMenuPrice(item) {
+  const unit = item.unit ? ` ${escapeHtml(t(item.unit))}` : '';
+  if (Array.isArray(item.vndRange) && item.vndRange.length === 2) {
+    const [min, max] = item.vndRange;
+    return {
+      vnd: `${Math.round(min / 1000)}k–${Math.round(max / 1000)}k ₫${unit}`,
+      rm: `≈ RM ${formatRmApprox(min)}–${formatRmApprox(max)}`,
+    };
+  }
+  if (typeof item.vnd === 'number' && Number.isFinite(item.vnd)) {
+    return {
+      vnd: `${formatVndCompact(item.vnd)}${unit}`,
+      rm: `≈ RM ${formatRmApprox(item.vnd)}`,
+    };
+  }
+  return {
+    vnd: escapeHtml(ui().menuMarketPrice),
+    rm: '',
+  };
+}
+
+function openMenuModal(restaurantId) {
+  const r = getRestaurantById(restaurantId);
+  if (!r) return;
+  state.menuModal = { open: true, restaurantId: r.id };
+  renderMenuModal();
+  const body = document.querySelector('#menu-modal-sheet .menu-modal-body');
+  if (body) body.scrollTop = 0;
+}
+
+function closeMenuModal() {
+  state.menuModal = { open: false, restaurantId: null };
+  const modal = document.getElementById('menu-modal');
+  if (modal) modal.hidden = true;
+  if (!state.lightbox.open) {
+    document.body.style.overflow = '';
+  }
+}
+
+function renderMenuModal() {
+  const modal = document.getElementById('menu-modal');
+  const sheet = document.getElementById('menu-modal-sheet');
+  const r = getRestaurantById(state.menuModal.restaurantId);
+  if (!modal || !sheet || !r) return;
+
+  const title = state.lang === 'zh' ? r.cnName : r.name;
+  const tags = ui().menuTags || {};
+  const catsHtml = (r.menuCategories || [])
+    .map(
+      (cat) => `
+      <section class="menu-cat">
+        <h3 class="menu-cat-title">${escapeHtml(t(cat.title))}</h3>
+        <div class="menu-items-list">
+          ${cat.items
+            .map((item) => {
+              const price = formatMenuPrice(item);
+              const tagLabel = item.tag && tags[item.tag] ? tags[item.tag] : '';
+              return `
+                <div class="menu-item-row">
+                  <div class="menu-item-info">
+                    <div class="menu-item-name">
+                      <span>${escapeHtml(t(item.name))}</span>
+                      ${tagLabel ? `<span class="menu-tag tag-${escapeHtml(item.tag)}">${escapeHtml(tagLabel)}</span>` : ''}
+                    </div>
+                    ${item.vnName ? `<div class="menu-item-vn">${escapeHtml(item.vnName)}</div>` : ''}
+                  </div>
+                  <div class="menu-item-price">
+                    <div class="menu-price-vnd">${price.vnd}</div>
+                    ${price.rm ? `<div class="menu-price-rm">${escapeHtml(price.rm)}</div>` : ''}
+                  </div>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+      </section>
+    `
+    )
+    .join('');
+
+  sheet.innerHTML = `
+    <div class="menu-modal-header">
+      <div class="menu-modal-head-text">
+        <h2 class="menu-modal-title" id="menu-modal-title">${escapeHtml(title)} · ${escapeHtml(ui().menuModalTitleSuffix)}</h2>
+        <div class="menu-modal-sub">${escapeHtml(t(r.dayBadge))} · ${escapeHtml(r.priceRange)}</div>
+      </div>
+      <button type="button" class="menu-modal-close" id="menu-modal-close" data-close-menu aria-label="${escapeHtml(ui().menuClose)}">✕</button>
+    </div>
+
+    <div class="menu-modal-body">
+      <div class="menu-hero-row">
+        <img class="menu-hero-img" src="${escapeHtml(r.image)}" alt="${escapeHtml(r.name)}" />
+        <div class="menu-hero-meta">
+          <div class="menu-meta-line">📍 ${escapeHtml(t(r.area))}</div>
+          ${r.hours ? `<div class="menu-meta-line">🕒 ${escapeHtml(ui().menuHoursLabel)}: ${escapeHtml(t(r.hours))}</div>` : ''}
+        </div>
+      </div>
+
+      ${
+        r.menuTip
+          ? `<div class="menu-tip-box">
+              <div class="menu-tip-title">${escapeHtml(ui().menuTipTitle)}</div>
+              <p class="menu-tip-text">${escapeHtml(t(r.menuTip))}</p>
+            </div>`
+          : ''
+      }
+
+      ${catsHtml}
+
+      <p class="menu-disclaimer">${escapeHtml(ui().menuDisclaimerPrefix)} ${escapeHtml(String(state.rate))} ${escapeHtml(ui().menuDisclaimerSuffix)}</p>
+    </div>
+
+    <div class="menu-modal-footer">
+      ${
+        r.officialMenuUrl
+          ? `<a class="btn btn-menu" href="${escapeHtml(r.officialMenuUrl)}" target="_blank" rel="noopener noreferrer">🌐 ${escapeHtml(ui().menuOfficialLink)}</a>`
+          : ''
+      }
+      <a class="btn btn-maps" href="${escapeHtml(r.mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 ${escapeHtml(ui().menuMapsPhotos)}</a>
+      <button type="button" class="btn btn-outline" data-close-menu>${escapeHtml(ui().menuClose)}</button>
+    </div>
+  `;
+
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+
 function openSingleLightbox(src, caption) {
   state.lightbox = {
     open: true,
@@ -889,7 +1046,9 @@ function closeLightbox() {
   state.lightbox.open = false;
   const lb = document.getElementById('lightbox');
   if (lb) lb.hidden = true;
-  document.body.style.overflow = '';
+  if (!state.menuModal.open) {
+    document.body.style.overflow = '';
+  }
 }
 
 function stepLightbox(delta) {
@@ -929,6 +1088,7 @@ function bindGlobalEvents() {
     renderTabs();
     renderMain();
     if (state.lightbox.open) renderLightbox();
+    if (state.menuModal.open) renderMenuModal();
   });
 
   document.getElementById('lang-en')?.addEventListener('click', () => {
@@ -938,6 +1098,7 @@ function bindGlobalEvents() {
     renderTabs();
     renderMain();
     if (state.lightbox.open) renderLightbox();
+    if (state.menuModal.open) renderMenuModal();
   });
 
   document.getElementById('header-pdf-btn')?.addEventListener('click', () => {
@@ -957,6 +1118,18 @@ function bindGlobalEvents() {
     const pdfBtn = e.target.closest('[data-pdf-mode]');
     if (pdfBtn) {
       exportPdf(pdfBtn.getAttribute('data-pdf-mode') || 'page');
+      return;
+    }
+
+    const menuOpenBtn = e.target.closest('[data-open-menu]');
+    if (menuOpenBtn) {
+      openMenuModal(menuOpenBtn.getAttribute('data-open-menu'));
+      return;
+    }
+
+    const menuCloseBtn = e.target.closest('[data-close-menu]');
+    if (menuCloseBtn) {
+      closeMenuModal();
       return;
     }
 
@@ -1070,12 +1243,17 @@ function bindGlobalEvents() {
   });
 
   document.addEventListener('keydown', (e) => {
+    if (state.menuModal.open && e.key === 'Escape') {
+      closeMenuModal();
+      return;
+    }
     if (!state.lightbox.open) return;
     if (e.key === 'Escape') closeLightbox();
     if (e.key === 'ArrowLeft') stepLightbox(-1);
     if (e.key === 'ArrowRight') stepLightbox(1);
   });
 
+  document.getElementById('menu-modal-backdrop')?.addEventListener('click', closeMenuModal);
   document.getElementById('lightbox-close')?.addEventListener('click', closeLightbox);
   document.getElementById('lightbox-backdrop')?.addEventListener('click', closeLightbox);
   document.getElementById('lightbox-prev')?.addEventListener('click', () => stepLightbox(-1));
