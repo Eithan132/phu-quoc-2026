@@ -116,6 +116,7 @@ function applyRootPreferences() {
 
   const brandTitle = document.getElementById('brand-title');
   const brandSub = document.getElementById('brand-sub');
+  const headerPdfBtn = document.getElementById('header-pdf-btn');
   const fontBtn = document.getElementById('font-toggle');
   const fontLabel = document.getElementById('font-toggle-label');
   const langZhBtn = document.getElementById('lang-zh');
@@ -124,6 +125,7 @@ function applyRootPreferences() {
 
   if (brandTitle) brandTitle.textContent = ui().brandTitle;
   if (brandSub) brandSub.textContent = ui().brandSub;
+  if (headerPdfBtn) headerPdfBtn.textContent = ui().pdfHeaderBtn;
   if (fontBtn) fontBtn.setAttribute('aria-pressed', String(state.fontLg));
   if (fontLabel) fontLabel.textContent = state.fontLg ? ui().fontBtnActive : ui().fontBtn;
   if (langZhBtn) langZhBtn.classList.toggle('is-active', state.lang === 'zh');
@@ -600,14 +602,114 @@ function renderChecklist() {
   `;
 }
 
+function renderPdfBar() {
+  return `
+    <div class="print-doc-header" aria-hidden="true">
+      <div class="print-doc-title">${escapeHtml(ui().brandTitle)}</div>
+      <div class="print-doc-sub">${escapeHtml(ui().pdfPrintSub)}</div>
+    </div>
+    <div class="pdf-action-bar">
+      <button type="button" class="pdf-btn btn-pdf-page" data-pdf-mode="page">${escapeHtml(ui().pdfPageBtn)}</button>
+      <button type="button" class="pdf-btn btn-pdf-all" data-pdf-mode="all">${escapeHtml(ui().pdfAllBtn)}</button>
+    </div>
+  `;
+}
+
+function buildPrintAllHtml() {
+  return `
+    <div class="print-doc-header">
+      <div class="print-doc-title">${escapeHtml(ui().brandTitle)}</div>
+      <div class="print-doc-sub">${escapeHtml(ui().pdfPrintSub)}</div>
+    </div>
+    <section class="print-section">${renderOverview()}</section>
+    <section class="print-section print-section-break">${renderDay('day1')}</section>
+    <section class="print-section print-section-break">${renderDay('day2')}</section>
+    <section class="print-section print-section-break">${renderDay('day3')}</section>
+    <section class="print-section print-section-break">${renderDay('day4')}</section>
+    <section class="print-section print-section-break">${renderFoodAndInfo()}</section>
+    <section class="print-section print-section-break">${renderChecklist()}</section>
+  `;
+}
+
+let isPreparingPdf = false;
+
+async function exportPdf(mode = 'page') {
+  if (isPreparingPdf) return;
+  isPreparingPdf = true;
+
+  const printRoot = document.getElementById('print-all-root');
+  const prevTitle = document.title;
+  let cleanedUp = false;
+  let fallbackTimer = null;
+
+  const cleanup = () => {
+    if (cleanedUp) return;
+    cleanedUp = true;
+    if (fallbackTimer) clearTimeout(fallbackTimer);
+    document.title = prevTitle;
+    document.body.classList.remove('is-printing-all');
+    if (printRoot) printRoot.innerHTML = '';
+    window.removeEventListener('afterprint', cleanup);
+    isPreparingPdf = false;
+  };
+
+  try {
+    showToast(ui().pdfPreparing);
+
+    const filenameKey = mode === 'all' ? 'all' : state.tab;
+    document.title = ui().pdfFilenames?.[filenameKey] || prevTitle;
+
+    let targetContainer = document.getElementById('app-main');
+    if (mode === 'all' && printRoot) {
+      printRoot.innerHTML = buildPrintAllHtml();
+      document.body.classList.add('is-printing-all');
+      updateCountdownDom();
+      targetContainer = printRoot;
+    }
+
+    const imgs = Array.from(targetContainer?.querySelectorAll('img') || []);
+    imgs.forEach((img) => {
+      img.loading = 'eager';
+    });
+
+    await Promise.race([
+      Promise.all(
+        imgs.map((img) => {
+          if (img.complete && img.naturalWidth > 0) {
+            return typeof img.decode === 'function' ? img.decode().catch(() => {}) : Promise.resolve();
+          }
+          return new Promise((resolve) => {
+            const done = () => resolve();
+            img.addEventListener('load', done, { once: true });
+            img.addEventListener('error', done, { once: true });
+          });
+        })
+      ),
+      new Promise((resolve) => setTimeout(resolve, 4000)),
+    ]);
+
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+    window.addEventListener('afterprint', cleanup);
+    window.print();
+    fallbackTimer = setTimeout(cleanup, 3000);
+  } catch (err) {
+    cleanup();
+    console.error('PDF export failed:', err);
+  }
+}
+
 function renderMain() {
   const main = document.getElementById('app-main');
   if (!main) return;
 
-  if (state.tab === 'overview') main.innerHTML = renderOverview();
-  else if (state.tab === 'food') main.innerHTML = renderFoodAndInfo();
-  else if (state.tab === 'checklist') main.innerHTML = renderChecklist();
-  else main.innerHTML = renderDay(state.tab);
+  let contentHtml = '';
+  if (state.tab === 'overview') contentHtml = renderOverview();
+  else if (state.tab === 'food') contentHtml = renderFoodAndInfo();
+  else if (state.tab === 'checklist') contentHtml = renderChecklist();
+  else contentHtml = renderDay(state.tab);
+
+  main.innerHTML = `${renderPdfBar()}${contentHtml}`;
 
   if (state.tab === 'overview') {
     updateCountdownDom();
@@ -618,39 +720,40 @@ function renderMain() {
 }
 
 function updateCountdownDom() {
-  const target = document.getElementById('countdown-values');
-  if (!target) return;
+  const targets = document.querySelectorAll('#countdown-values');
+  if (!targets.length) return;
 
   const departMs = new Date(TRIP_CONFIG.departureIso).getTime();
   const returnEndMs = new Date('2026-12-21T12:00:00+08:00').getTime();
   const now = Date.now();
   const diff = departMs - now;
 
+  let html = '';
   if (now >= returnEndMs) {
-    target.innerHTML = `<div class="countdown-msg">${escapeHtml(ui().countdownDone)}</div>`;
-    return;
+    html = `<div class="countdown-msg">${escapeHtml(ui().countdownDone)}</div>`;
+  } else if (diff <= 0) {
+    html = `<div class="countdown-msg">${escapeHtml(ui().countdownLive)}</div>`;
+  } else {
+    const totalSec = Math.floor(diff / 1000);
+    const days = Math.floor(totalSec / 86400);
+    const hours = Math.floor((totalSec % 86400) / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+    const u = ui().units;
+
+    html = `
+      <div class="countdown-grid">
+        <div class="cd-cell"><div class="cd-num">${days}</div><div class="cd-unit">${escapeHtml(u.days)}</div></div>
+        <div class="cd-cell"><div class="cd-num">${String(hours).padStart(2, '0')}</div><div class="cd-unit">${escapeHtml(u.hours)}</div></div>
+        <div class="cd-cell"><div class="cd-num">${String(mins).padStart(2, '0')}</div><div class="cd-unit">${escapeHtml(u.mins)}</div></div>
+        <div class="cd-cell"><div class="cd-num">${String(secs).padStart(2, '0')}</div><div class="cd-unit">${escapeHtml(u.secs)}</div></div>
+      </div>
+    `;
   }
 
-  if (diff <= 0) {
-    target.innerHTML = `<div class="countdown-msg">${escapeHtml(ui().countdownLive)}</div>`;
-    return;
-  }
-
-  const totalSec = Math.floor(diff / 1000);
-  const days = Math.floor(totalSec / 86400);
-  const hours = Math.floor((totalSec % 86400) / 3600);
-  const mins = Math.floor((totalSec % 3600) / 60);
-  const secs = totalSec % 60;
-  const u = ui().units;
-
-  target.innerHTML = `
-    <div class="countdown-grid">
-      <div class="cd-cell"><div class="cd-num">${days}</div><div class="cd-unit">${escapeHtml(u.days)}</div></div>
-      <div class="cd-cell"><div class="cd-num">${String(hours).padStart(2, '0')}</div><div class="cd-unit">${escapeHtml(u.hours)}</div></div>
-      <div class="cd-cell"><div class="cd-num">${String(mins).padStart(2, '0')}</div><div class="cd-unit">${escapeHtml(u.mins)}</div></div>
-      <div class="cd-cell"><div class="cd-num">${String(secs).padStart(2, '0')}</div><div class="cd-unit">${escapeHtml(u.secs)}</div></div>
-    </div>
-  `;
+  targets.forEach((target) => {
+    target.innerHTML = html;
+  });
 }
 
 function bindConverterEvents() {
@@ -837,6 +940,10 @@ function bindGlobalEvents() {
     if (state.lightbox.open) renderLightbox();
   });
 
+  document.getElementById('header-pdf-btn')?.addEventListener('click', () => {
+    exportPdf('page');
+  });
+
   document.getElementById('font-toggle')?.addEventListener('click', () => {
     state.fontLg = !state.fontLg;
     localStorage.setItem(STORAGE_KEYS.fontLg, state.fontLg ? '1' : '0');
@@ -846,6 +953,12 @@ function bindGlobalEvents() {
   document.addEventListener('click', (e) => {
     const target = e.target.closest('button, [data-lightbox-gallery], [data-lightbox-single-src], [data-tab]');
     if (!target) return;
+
+    const pdfBtn = e.target.closest('[data-pdf-mode]');
+    if (pdfBtn) {
+      exportPdf(pdfBtn.getAttribute('data-pdf-mode') || 'page');
+      return;
+    }
 
     const tabBtn = e.target.closest('[data-tab]');
     if (tabBtn) {
