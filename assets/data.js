@@ -1309,32 +1309,33 @@ export const RESTAURANTS = [
       en: 'Fast AC lunch right inside VinWonders; send 2 adults ahead at 11:45 AM to secure 11 seats & pre-order.',
     },
     menuTip: {
-      zh: '11:45 AM 派 2 位大人提前去占 11 人冷气大桌并先点单！11人最省时省钱组合：点 2–3 套 Ron Rang 多人分享餐，再补几份意面/米饭或单人套餐；乐园分店价格可能比市区门店略浮约 10–15%。',
-      en: 'Send 2 adults at 11:45 AM to hold 11 AC seats and pre-order! Best value for 11 pax: 2–3 Ron Rang group combos plus extra spaghetti/rice bowls or individual burger sets (theme-park prices may run ~10–15% higher than city outlets).',
+      zh: '11:45 AM 派 2 位大人提前去占 11 人冷气大桌并先点单！园内分店主打米饭、炸鸡与汉堡，长辈首选鸡肉饭/牛肉饭配汤，年轻人与小孩可点 4人分享餐或汉堡套餐；乐园分店价格可能比市区门店略浮约 10–15%。',
+      en: 'Send 2 adults at 11:45 AM to hold 11 AC seats and pre-order! This VinWonders branch focuses on rice bowls, fried chicken & burgers — seniors love the chicken/beef rice with soup, while kids & adults can share the 4-pax combo or burger sets (theme-park prices may run ~10–15% above city outlets).',
     },
     menuCategories: [
       {
-        title: { zh: '👨‍👩‍👧‍👦 家庭多人分享餐', en: '👨‍👩‍👧‍👦 Family Sharing Combos' },
+        title: { zh: '🍚 越式快餐米饭（长辈小孩首选）', en: '🍚 Rice Bowls (Senior & Kid Favorite)' },
         items: [
-          { name: { zh: '欢乐3人餐（3块炸鸡+2份意面+薯条+3饮品）', en: '3-Pax Combo (3pc Chicken, 2 Spaghetti, Fries & 3 Drinks)' }, vnName: 'Combo Rộn Ràng 1', vnd: 185000, tag: 'must' },
-          { name: { zh: '欢乐4人餐（4块炸鸡+烤肉堡+鲜虾堡+摇摇薯条+4饮品）', en: '4-Pax Combo (4pc Chicken, Bulgogi & Shrimp Burgers, Shake Fries & 4 Drinks)' }, vnName: 'Combo Rộn Ràng 2', vnd: 280000, tag: 'must' },
+          { name: { zh: '酱汁鸡肉饭 / 鸡肉丸饭（附鸡汤）', en: 'Sauce Chicken or Chicken Ball Rice (w/ Soup)' }, vnName: 'Cơm Gà Sốt HS / Đậu / Phô Mai', vnd: 48000, tag: 'must' },
+          { name: { zh: '韩式烤牛肉饭', en: 'Bulgogi Beef Rice Bowl' }, vnName: 'Cơm Bò Bulgogi', vnd: 48000, tag: 'mild' },
         ],
       },
       {
-        title: { zh: '🍗 单人炸鸡与汉堡套餐', en: '🍗 Individual Chicken & Burger Sets' },
+        title: { zh: '🍗 炸鸡与家庭分享餐', en: '🍗 Fried Chicken & Sharing Sets' },
         items: [
+          { name: { zh: '欢乐4人分享餐（4块炸鸡+烤肉堡+鲜虾堡+摇摇薯条+4饮品）', en: '4-Pax Sharing Combo (4pc Chicken, Bulgogi & Shrimp Burgers, Shake Fries & 4 Drinks)' }, vnName: 'Combo Rộn Ràng 2', vnd: 280000, tag: 'must' },
           { name: { zh: '双块炸鸡套餐（2块炸鸡+薯条+饮品）', en: '2-Pc Fried Chicken Set (Fries & Drink)' }, vnName: 'Gà Rán Phần', vnd: 89000, tag: 'mild' },
           { name: { zh: '风味炸鸡套餐（芝士 / 甜辣 / 酱油）', en: 'Flavored Chicken Set (Cheese / Hot-Sweet / Soy)' }, vnName: 'Gà Sốt Phô Mai / HS / Đậu', vnd: 96000 },
-          { name: { zh: '鲜虾汉堡套餐', en: 'Shrimp Burger Combo' }, vnName: 'Combo Burger Tôm', vnd: 85000, tag: 'mild' },
-          { name: { zh: '韩式烤牛肉汉堡套餐', en: 'Bulgogi Beef Burger Combo' }, vnName: 'Combo Burger Bulgogi', vnd: 85000, tag: 'mild' },
+          { name: { zh: '单块炸鸡（原味 / 辣味）', en: 'Single Chicken Piece (Crispy / Spicy)' }, vnName: 'Gà Rán Lẻ', vnd: 37000 },
         ],
       },
       {
-        title: { zh: '🍝 单点炸鸡与饭面', en: '🍝 À La Carte, Pasta & Rice' },
+        title: { zh: '🍔 汉堡与小吃', en: '🍔 Burgers & Sides' },
         items: [
-          { name: { zh: '单块炸鸡（原味 / 辣味）', en: 'Single Chicken Piece (Crispy / Spicy)' }, vnName: 'Gà Rán Lẻ', vnd: 37000 },
-          { name: { zh: '鲜虾 / 烤牛肉 / 鸡排汉堡（单点）', en: 'Shrimp, Bulgogi, or L-Chicken Burger' }, vnName: 'Burger Tôm / Bulgogi / L-Chicken', vndRange: [50000, 55000], tag: 'mild' },
-          { name: { zh: '番茄肉酱意面 / 烤牛肉饭 / 鸡肉饭', en: 'Spaghetti, Beef Rice or Chicken Rice' }, vnName: 'Mì Ý / Cơm Bò / Cơm Gà', vndRange: [45000, 65000], tag: 'mild' },
+          { name: { zh: '鲜虾汉堡（单点 / 套餐）', en: 'Shrimp Burger (À La Carte / Combo)' }, vnName: 'Burger Tôm / Combo Burger Tôm', vndRange: [50000, 85000], tag: 'must' },
+          { name: { zh: '韩式烤牛肉汉堡（单点 / 套餐）', en: 'Bulgogi Beef Burger (À La Carte / Combo)' }, vnName: 'Burger Bulgogi / Combo', vndRange: [50000, 85000], tag: 'mild' },
+          { name: { zh: '招牌鸡排汉堡（单点 / 套餐）', en: 'L-Chicken Burger (À La Carte / Combo)' }, vnName: 'Burger L-Chicken / Combo', vndRange: [52000, 87000], tag: 'mild' },
+          { name: { zh: '摇摇薯条 / 芝士棒 / 鸡块小吃', en: 'Shake Fries / Cheese Sticks / Nuggets' }, vnName: 'Khoai tây lắc / Phô mai que / Gà viên', vndRange: [25000, 45000], tag: 'mild' },
         ],
       },
     ],
